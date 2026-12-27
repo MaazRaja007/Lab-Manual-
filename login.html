@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Member Login</h1>
+</header>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="search.html">Search Books</a>
+</nav>
+<main>
+<h2>Login</h2>
+<form id="loginForm">
+<label for="email">Email</label>
+<input id="email" type="email" required>
+<label for="password">Password</label>
+<input id="password" type="password" minlength="8" required>
+<button type="submit">Login</button>
+</form>
+<p id="message"></p>
+<script>
+document.getElementById("loginForm").addEventListener("submit", function (e) {
+  e.preventDefault();
+  document.getElementById("message").textContent = "Form is valid. Login will work when the server is added.";
+});
+</script>
+</main>
+</body>
+</html>
