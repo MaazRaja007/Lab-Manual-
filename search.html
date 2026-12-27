@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Search Books</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1>Search Books</h1>
+</header>
+<nav>
+<a href="index.html">Home</a>
+<a href="login.html">Login</a>
+<a href="search.html">Search Books</a>
+</nav>
+<main>
+<h2>Find a book</h2>
+<label for="query">Title or author</label>
+<input id="query" type="text">
+<table>
+<thead><tr><th>Title</th><th>Author</th><th>Status</th></tr></thead>
+<tbody id="results"></tbody>
+</table>
+<script>
+const books = [
+  ["Software Engineering", "Ian Sommerville", "Available"],
+  ["Clean Code", "Robert C. Martin", "On loan"],
+  ["The Mythical Man-Month", "Frederick P. Brooks", "Available"],
+  ["Design Patterns", "Erich Gamma and others", "Available"]
+];
+function show() {
+  const q = document.getElementById("query").value.toLowerCase();
+  const found = books.filter(b => (b[0] + " " + b[1]).toLowerCase().includes(q));
+  document.getElementById("results").innerHTML = found.length
+    ? found.map(b => "<tr><td>" + b.join("</td><td>") + "</td></tr>").join("")
+    : "<tr><td colspan='3'>No book found</td></tr>";
+}
+document.getElementById("query").addEventListener("input", show);
+show();
+</script>
+</main>
+</body>
+</html>
